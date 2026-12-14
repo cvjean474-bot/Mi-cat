@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Cat - Definitivo</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;background:#bfeaff}
+#pantalla{position:relative;width:100vw;height:100vh;background:#bfeaff;overflow:hidden}
+#pantallaNombre{position:absolute;inset:0;background:#bfeaff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;z-index:100}
+input{width:100%;max-width:280px;padding:14px;border:3px solid #333;border-radius:15px;font-size:18px;text-align:center}
+.btn{padding:12px 20px;border:2px solid #333;border-radius:12px;background:#ff9800;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin:5px;box-shadow:2px 2px 0 #333}
+.btn:active{transform:scale(0.95)}
+#dinero{position:absolute;top:12px;left:12px;background:white;color:#222;border:2px solid #333;border-radius:12px;padding:8px 15px;font-weight:bold;font-size:18px;box-shadow:2px 2px 0 #333;z-index:10}
+#menuDerecha{position:absolute;top:12px;right:10px;display:flex;flex-direction:column;gap:7px;z-index:10}
+.botonMenu{background:white;border:2px solid #333;border-radius:12px;width:64px;height:54px;font-size:28px;text-align:center;line-height:52px;box-shadow:2px 2px 0 #333;cursor:pointer}
+.botonMenu small{display:block;font-size:9px;line-height:8px;margin-top:-9px;color:#222;font-weight:bold}
+#centro{position:absolute;top:50%;left:48%;transform:translate(-50%,-50%);text-align:center;width:80%}
+#nombreGato{font-weight:bold;font-size:20px;background:white;padding:6px 18px;border-radius:20px;border:2px solid #333;display:inline-block;margin-top:5px;color:#222}
+#mensaje{background:white;color:#222;border-radius:15px;padding:10px;margin:10px auto;max-width:260px;font-size:14px;border:2px solid #333}
+#barras{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.pill{background:white;border:2px solid #333;border-radius:15px;padding:4px 9px;font-size:12px;font-weight:bold;color:#222}
+#mando{position:absolute;bottom:95px;right:12px;background:#2196F3;border:2px solid #333;border-radius:15px;width:95px;height:75px;font-size:38px;text-align:center;line-height:72px;z-index:10;color:white;cursor:pointer}
+.panel{position:absolute;inset:0;background:#bfeaff;z-index:20;display:none;padding:15px;overflow-y:auto}
+.card{background:white;border:2px solid #333;border-radius:15px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;color:#222}
+.btnVolver{background:#333;color:white;width:100%;margin-top:10px;padding:12px;border-radius:12px;font-weight:bold}
+.gatoSvg{width:220px;height:auto}
+canvas{background:white;border:3px solid #333;border-radius:15px;width:100%;height:250px}
+.gridCandy{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.candy{font-size:28px;background:white;border:2px solid #333;border-radius:10px;text-align:center;padding:8px;cursor:pointer}
+.gridMemo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.carta{font-size:28px;background:#2196F3;color:white;border:2px solid #333;border-radius:10px;text-align:center;padding:15px 5px;cursor:pointer}
+.carta.volteada{background:white;color:#222}
+</style>
+</head>
+<body>
+<div id="pantalla">
+<div id="pantallaNombre">
+<svg class="gatoSvg" viewBox="0 0 300 300"><circle cx="150" cy="160" r="120" fill="white" stroke="black" stroke-width="5"/><path d="M45 90 L65 15 L135 55 Z" fill="white" stroke="black" stroke-width="5"/><path d="M255 90 L235 15 L165 55 Z" fill="white" stroke="black" stroke-width="5"/><path d="M60 70 L72 30 L110 55 Z" fill="#ff8a9a"/><path d="M240 70 L228 30 L190 55 Z" fill="#ff8a9a"/><ellipse cx="100" cy="150" rx="35" ry="55" fill="white" stroke="black" stroke-width="4"/><ellipse cx="200" cy="150" rx="35" ry="55" fill="white" stroke="black" stroke-width="4"/><ellipse cx="100" cy="155" rx="22" ry="40" fill="#8B4513"/><ellipse cx="200" cy="155" rx="22" ry="40" fill="#8B4513"/><circle cx="108" cy="128" r="8" fill="white"/><circle cx="208" cy="128" r="8" fill="white"/><path d="M125 45 Q150 30 175 45 Q175 120 150 115 Q125 120 125 45" fill="#333"/><ellipse cx="45" cy="200" rx="25" ry="35" fill="#333" opacity="0.8"/><ellipse cx="255" cy="200" rx="25" ry="35" fill="#333" opacity="0.8"/><ellipse cx="70" cy="220" rx="22" ry="8" fill="#ffb6c1"/><ellipse cx="230" cy="220" rx="22" ry="8" fill="#ffb6c1"/><path d="M100 230 Q150 270 200 230" fill="none" stroke="black" stroke-width="4"/><path d="M135 245 Q150 235 165 245 Q165 280 150 280 Q135 280 135 245" fill="#ff8a9a" stroke="black" stroke-width="3"/></svg>
+<h1>🐱 My Cat</h1><p>¡Hola! Soy tu gatito.<br>¿Cómo quieres llamarme?</p>
+<input id="inputNombre" placeholder="Escribe su nombre...">
+<button class="btn" onclick="guardarNombre()">✅ ¡Listo!</button>
+<p style="font-size:12px;color:#777">Creado por Yuta</p>
+</div>
+
+<div id="dinero">🪙 <span id="txtMonedas">100</span></div>
+<div id="menuDerecha">
+<div class="botonMenu" onclick="abrir('tienda')">🧺<small>Tienda</small></div>
+<div class="botonMenu" onclick="abrir('cocina')">🍞<small>Cocina</small></div>
+<div class="botonMenu" onclick="abrir('dormitorio')">🛏️<small>Dormir</small></div>
+<div class="botonMenu" onclick="abrir('ropa')">👕<small>Ropa</small></div>
+<div class="botonMenu" onclick="abrir('info')">❗<small>Info</small></div>
+<div class="botonMenu" onclick="abrir('ajustes')">⚙️<small>Ajustes</small></div>
+</div>
+<div id="centro">
+<svg class="gatoSvg" onclick="acariciar()" viewBox="0 0 300 300"><circle cx="150" cy="160" r="120" fill="white" stroke="black" stroke-width="5"/><path d="M45 90 L65 15 L135 55 Z" fill="white" stroke="black" stroke-width="5"/><path d="M255 90 L235 15 L165 55 Z" fill="white" stroke="black" stroke-width="5"/><path d="M60 70 L72 30 L110 55 Z" fill="#ff8a9a"/><path d="M240 70 L228 30 L190 55 Z" fill="#ff8a9a"/><ellipse cx="100" cy="150" rx="35" ry="55" fill="white" stroke="black" stroke-width="4"/><ellipse cx="200" cy="150" rx="35" ry="55" fill="white" stroke="black" stroke-width="4"/><ellipse cx="100" cy="155" rx="22" ry="40" fill="#8B4513"/><ellipse cx="200" cy="155" rx="22" ry="40" fill="#8B4513"/><circle cx="108" cy="128" r="8" fill="white"/><circle cx="208" cy="128" r="8" fill="white"/><path d="M125 45 Q150 30 175 45 Q175 120 150 115 Q125 120 125 45" fill="#333"/><ellipse cx="45" cy="200" rx="25" ry="35" fill="#333" opacity="0.8"/><ellipse cx="255" cy="200" rx="25" ry="35" fill="#333" opacity="0.8"/><ellipse cx="70" cy="220" rx="22" ry="8" fill="#ffb6c1"/><ellipse cx="230" cy="220" rx="22" ry="8" fill="#ffb6c1"/><path d="M100 230 Q150 270 200 230" fill="none" stroke="black" stroke-width="4"/><path d="M135 245 Q150 235 165 245 Q165 280 150 280 Q135 280 135 245" fill="#ff8a9a" stroke="black" stroke-width="3"/></svg>
+<br><div id="nombreGato">🐱 <span id="txtNombre">Mi Gatito</span></div>
+<div id="mensaje">¡Hola! Soy tu gatito. ¡Cuídame!</div>
+<div id="barras"><span class="pill">🍖 <span id="tHambre">80</span></span><span class="pill">❤️ <span id="tFeliz">80</span></span><span class="pill">⚡ <span id="tEnergia">80</span></span><span class="pill">🧼 <span id="tLimpio">80</span></span></div>
+</div>
+<div id="mando" onclick="abrir('juegos')">🎮</div>
+
+<!-- TIENDA / COCINA / DORMITORIO / ROPA / INFO / AJUSTES -->
+<div id="tienda" class="panel"><h2>🧺 Tienda</h2>
+<div class="card"><span>👓 Lentes - 30🪙</span><button class="btn" onclick="comprar('Lentes',30)">Comprar</button></div>
+<div class="card"><span>🎩 Sombrero - 40🪙</span><button class="btn" onclick="comprar('Sombrero',40)">Comprar</button></div>
+<div class="card"><span>👟 Zapatitos - 25🪙</span><button class="btn" onclick="comprar('Zapatitos',25)">Comprar</button></div>
+<div class="card"><span>⛓️ Cadenita - 35🪙</span><button class="btn" onclick="comprar('Cadenita',35)">Comprar</button></div>
+<div class="card"><span>🍞 Pan - 15🪙</span><button class="btn" onclick="comprarComida('Pan',15,15)">Comprar</button></div>
+<div class="card"><span>🍎 Manzana - 10🪙</span><button class="btn" onclick="comprarComida('Manzana',10,10)">Comprar</button></div>
+<div class="card"><span>🐟 Pescado - 25🪙</span><button class="btn" onclick="comprarComida('Pescado',25,25)">Comprar</button></div>
+<button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+
+<div id="cocina" class="panel"><h2>🍞 Cocina</h2><p style="color:#222">Tu gatito en su mesa</p><div style="font-size:60px;text-align:center">🍞 🍎 🐟</div><div class="card"><span>🍞 Pan</span><button class="btn" onclick="comer('Pan',15)">Comer</button></div><div class="card"><span>🍎 Manzana</span><button class="btn" onclick="comer('Manzana',10)">Comer</button></div><div class="card"><span>🐟 Pescado</span><button class="btn" onclick="comer('Pescado',25)">Comer</button></div><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+<div id="dormitorio" class="panel"><h2>🛏️ Dormitorio</h2><div style="font-size:90px;text-align:center">🛏️😴</div><button class="btn" style="width:100%" onclick="dormir()">😴 Dormir</button><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+<div id="ropa" class="panel"><h2>👕 Ropa</h2><p style="color:#222">Llevando: <b id="txtRopa">Nada</b></p><div class="card"><span>👓 Lentes</span><button class="btn" onclick="ponerRopa('Lentes')">Poner</button></div><div class="card"><span>🎩 Sombrero</span><button class="btn" onclick="ponerRopa('Sombrero')">Poner</button></div><div class="card"><span>🧸 Sin ropa</span><button class="btn" onclick="ponerRopa('Nada')">Quitar</button></div><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+<div id="info" class="panel"><h2>❗ Info</h2><p style="color:#222"><b>App:</b> My Cat<br><b>Creador:</b> Yuta<br><b>Versión:</b> 1.0 Definitiva<br><br>Cuida a tu gatito, dale de comer, ponle ropa, hazlo dormir y juega 4 juegos para ganar monedas.</p><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+<div id="ajustes" class="panel"><h2>⚙️ Ajustes</h2><p style="color:#222">🔆 Brillo</p><input type="range" min="50" max="100" value="100" oninput="document.getElementById('pantalla').style.filter='brightness('+this.value+'%)'" style="width:100%"><p style="color:#222">🔊 Sonido: Próximamente</p><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+
+<!-- JUEGOS -->
+<div id="juegos" class="panel"><h2>🎮 Juegos de Mita</h2><p style="color:#222">Elige un juego, gana monedas</p>
+<div class="card"><span>🦖 Dino - Salta cactus</span><button class="btn" onclick="abrir('juegoDino')">Jugar</button></div>
+<div class="card"><span>🍎 Atrapa lo que cae</span><button class="btn" onclick="abrir('juegoCaida')">Jugar</button></div>
+<div class="card"><span>🍬 Candy Crush</span><button class="btn" onclick="abrir('juegoCandy')">Jugar</button></div>
+<div class="card"><span>🃏 Memoria - Encuentra el par</span><button class="btn" onclick="abrir('juegoMemo')">Jugar</button></div>
+<button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+
+<!-- JUEGO 1 DINO -->
+<div id="juegoDino" class="panel"><h2>🦖 Dino de Mita</h2><p style="color:#222">Puntos: <b id="pDino">0</b></p><canvas id="cvDino" width="320" height="250"></canvas><br><button class="btn" onclick="saltarDino()">⬆ SALTAR</button><button class="btn" onclick="empezarDino()">▶ Empezar</button><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+<!-- JUEGO 2 CAIDA -->
+<div id="juegoCaida" class="panel"><h2>🍎 Atrapa lo que cae</h2><p style="color:#222">Puntos: <b id="pCaida">0</b> | Mueve a Mita con ⬅ ➡</p><canvas id="cvCaida" width="320" height="250"></canvas><br><button class="btn" onclick="moverCaida(-30)">⬅</button><button class="btn" onclick="moverCaida(30)">➡</button><button class="btn" onclick="empezarCaida()">▶ Empezar</button><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+<!-- JUEGO 3 CANDY -->
+<div id="juegoCandy" class="panel"><h2>🍬 Candy de Mita</h2><p style="color:#222">Toca 3 dulces iguales seguidos. Puntos: <b id="pCandy">0</b></p><div id="gridCandy" class="gridCandy"></div><button class="btn" onclick="empezarCandy()">🔄 Nuevo juego</button><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+<!-- JUEGO 4 MEMORIA -->
+<div id="juegoMemo" class="panel"><h2>🃏 Memoria</h2><p style="color:#222">Encuentra todos los pares. Intentos: <b id="pMemo">0</b></p><div id="gridMemo" class="gridMemo"></div><button class="btn" onclick="empezarMemo()">🔄 Nuevo juego</button><button class="btnVolver" onclick="cerrar()">⬅ Volver</button></div>
+
+</div>
+<script>
+let datos = JSON.parse(localStorage.getItem("my_cat_def") || '{"nombre":"","monedas":100,"hambre":80,"feliz":80,"energia":80,"limpio":80,"ropa":"Nada"}');
+function hablar(t){document.getElementById("mensaje").innerText=t;}
+function actualizar(){document.getElementById("txtMonedas").innerText=datos.monedas;document.getElementById("tHambre").innerText=Math.round(datos.hambre);document.getElementById("tFeliz").innerText=Math.round(datos.feliz);document.getElementById("tEnergia").innerText=Math.round(datos.energia);document.getElementById("tLimpio").innerText=Math.round(datos.limpio);document.getElementById("txtNombre").innerText=datos.nombre||"Mi Gatito";document.getElementById("txtRopa").innerText=datos.ropa;localStorage.setItem("my_cat_def",JSON.stringify(datos));}
+function guardarNombre(){let n=document.getElementById("inputNombre").value.trim();if(!n){alert("Escribe un nombre");return;}datos.nombre=n;actualizar();document.getElementById("pantallaNombre").style.display="none";hablar("¡Me encanta! Me llamo "+n+" 🐱");}
+function acariciar(){datos.feliz=Math.min(100,datos.feliz+10);hablar("¡Miau! ¡Me encanta! 🥰");actualizar();}
+function abrir(id){document.querySelectorAll(".panel").forEach(p=>p.style.display="none");document.getElementById(id).style.display="block";if(id=="juegoDino")empezarDino();if(id=="juegoCaida")empezarCaida();if(id=="juegoCandy")empezarCandy();if(id=="juegoMemo")empezarMemo();}
+function cerrar(){document.querySelectorAll(".panel").forEach(p=>p.style.display="none");}
+function comprar(n,p){if(datos.monedas<p){hablar("Te faltan monedas");return;}datos.monedas-=p;hablar("¡Compraste "+n+"!");actualizar();}
+function comprarComida(n,p,s){if(datos.monedas<p){hablar("Te faltan monedas");return;}datos.monedas-=p;datos.hambre=Math.min(100,datos.hambre+s);hablar("¡Compraste "+n+"!");actualizar();}
+function comer(n,s){datos.hambre=Math.min(100,datos.hambre+s);hablar("¡Ñam! Comió "+n);actualizar();}
+function dormir(){datos.energia=100;hablar("Zzz... ¡Ya dormí! ⚡");actualizar();}
+function ponerRopa(r){datos.ropa=r;hablar("Ahora lleva: "+r);actualizar();}
+function ganarMonedas(c){datos.monedas+=c;hablar("¡Ganaste "+c+" monedas en el juego! 🪙");actualizar();}
+if(datos.nombre){document.getElementById("pantallaNombre").style.display="none";hablar("¡Hola de nuevo! Soy "+datos.nombre);}
+actualizar();
+
+// --- JUEGO 1 DINO ---
+let dino={y:180,vy:0,saltando:false}, obsDino=[], jugDino=false, ptsDino=0;
+function empezarDino(){jugDino=true;ptsDino=0;obsDino=[];dino.y=180;loopDino();}
+function saltarDino(){if(!dino.saltando){dino.vy=-12;dino.saltando=true;}}
+function loopDino(){if(!jugDino)return;let cv=document.getElementById("cvDino"),ctx=cv.getContext("2d");ctx.clearRect(0,0,320,250);ctx.fillStyle="#8BC34A";ctx.fillRect(0,220,320,30);dino.vy+=0.7;dino.y+=dino.vy;if(dino.y>=180){dino.y=180;dino.vy=0;dino.saltando=false;}ctx.font="40px Arial";ctx.fillText("🐱",40,dino.y+40);if(Math.random()<0.02)obsDino.push({x:320});obsDino.forEach(o=>{o.x-=4;ctx.font="30px Arial";ctx.fillText("🌵",o.x,220);});obsDino=obsDino.filter(o=>o.x>-30);for(let o of obsDino){if(40<o.x+25&&70>o.x&&dino.y+30>180){jugDino=false;ganarMonedas(20);alert("¡Chocaste! Ganaste 20 monedas 🪙");return;}}ptsDino++;document.getElementById("pDino").innerText=ptsDino;requestAnimationFrame(loopDino);}
+// --- JUEGO 2 CAIDA ---
+let caidaX=140, cosas=[], jugCaida=false, ptsCaida=0;
+function empezarCaida(){jugCaida=true;ptsCaida=0;cosas=[];caidaX=140;loopCaida();}
+function moverCaida(d){caidaX=Math.max(0,Math.min(280,caidaX+d));}
+function loopCaida(){if(!jugCaida)return;let cv=document.getElementById("cvCaida"),ctx=cv.getContext("2d");ctx.clearRect(0,0,320,250);ctx.font="40px Arial";ctx.fillText("🐱",caidaX,230);if(Math.random()<0.03)cosas.push({x:Math.random()*280,y:0,t:Math.random()<0.8?"🍎":"💣"});cosas.forEach(c=>{c.y+=3;ctx.font="30px Arial";ctx.fillText(c.t,c.x,c.y);});cosas=cosas.filter(c=>c.y<250);for(let i=cosas.length-1;i>=0;i--){let c=cosas[i];if(c.y>190&&c.y<230&&Math.abs(c.x-caidaX)<40){if(c.t=="💣"){jugCaida=false;alert("¡Te cayó una bomba! Ganaste "+ptsCaida+" puntos");ganarMonedas(ptsCaida);return;}else{ptsCaida+=5;document.getElementById("pCaida").innerText=ptsCaida;cosas.splice(i,1);}}}requestAnimationFrame(loopCaida);}
+// --- JUEGO 3 CANDY ---
+let dulces=["🍬","🍭","🍩","🍫","🍪","🍒"], selCandy=[], ptsCandy=0;
+function empezarCandy(){ptsCandy=0;document.getElementById("pCandy").innerText="0";let g=document.getElementById("gridCandy");g.innerHTML="";for(let i=0;i<36;i++){let d=dulces[Math.floor(Math.random()*dulces.length)];let div=document.createElement("div");div.className="candy";div.innerText=d;div.onclick=()=>{selCandy.push(div);div.style.background="#ffe082";if(selCandy.length==3){if(selCandy[0].innerText==selCandy[1].innerText&&selCandy[1].innerText==selCandy[2].innerText){ptsCandy+=10;document.getElementById("pCandy").innerText=ptsCandy;selCandy.forEach(x=>{x.innerText=dulces[Math.floor(Math.random()*dulces.length)];x.style.background="white";});if(ptsCandy>=50){ganarMonedas(30);ptsCandy=0;alert("¡Ganaste 30 monedas en Candy! 🍬");}}else{selCandy.forEach(x=>x.style.background="white");}selCandy=[];}};g.appendChild(div);}}
+// --- JUEGO 4 MEMORIA ---
+let memoVals=[], memoSel=[], memoIntentos=0, memoPares=0;
+function empezarMemo(){memoVals=["🐱","🐱","🐟","🐟","🍎","🍎","🍞","🍞","🎩","🎩","👓","👓"];memoVals.sort(()=>Math.random()-0.5);memoSel=[];memoIntentos=0;memoPares=0;document.getElementById("pMemo").innerText="0";let g=document.getElementById("gridMemo");g.innerHTML="";memoVals.forEach((v,i)=>{let d=document.createElement("div");d.className="carta";d.innerText="❓";d.onclick=()=>{if(d.classList.contains("volteada")||memoSel.length>=2)return;d.classList.add("volteada");d.innerText=v;memoSel.push({el:d,val:v});if(memoSel.length==2){memoIntentos++;document.getElementById("pMemo").innerText=memoIntentos;if(memoSel[0].val==memoSel[1].val){memoPares++;memoSel=[];if(memoPares==6){ganarMonedas(40);alert("¡Ganaste! Encontraste todos los pares, +40 monedas 🃏");}}else{setTimeout(()=>{memoSel.forEach(x=>{x.el.classList.remove("volteada");x.el.innerText="❓";});memoSel=[];},700);}}};g.appendChild(d);});}
+</script>
+</body>
+</html>
